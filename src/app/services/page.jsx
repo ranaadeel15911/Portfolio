@@ -1,67 +1,90 @@
-'use client'
-import React from 'react'
-import { FaCode } from "react-icons/fa";
+'use client';
+import React from "react";
+import { FaCode, FaBug } from "react-icons/fa";
 import { FaDatabase } from "react-icons/fa6";
 import { SiBackendless } from "react-icons/si";
-import {motion} from "framer-motion"
-const Services = () => {
-  const textAnimate={
-    offscreen:{y:250,x:0, opacity:0},
-    onscreen:{x:0,y:0,
-    opacity:1,
-    transition: {type:"linear",
-    bounce:0,
-    duration:0.7,
-  }
- }
+import { motion } from "framer-motion";
 
-}
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
+};
+
+const services = [
+  {
+    icon: FaCode,
+    title: "Frontend Technologies",
+    text: "I build responsive, user-focused interfaces with modern frontend tools and CSS libraries.",
+    tech: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Bootstrap", "Tailwind CSS"],
+  },
+  {
+    icon: SiBackendless,
+    title: "Backend Technologies",
+    text: "I build server-side logic and APIs that power web apps, with clean and reliable code.",
+    tech: ["Node.js", "JavaScript", "Express", "Next.js"],
+  },
+  {
+    icon: FaDatabase,
+    title: "Database Technologies",
+    text: "I work with cloud databases for storing and serving app data, from setup to deployment.",
+    tech: ["MongoDB", "MongoDB Atlas", "Firebase"],
+  },
+  {
+    icon: FaBug,
+    title: "QA and Testing",
+    text: "I test web apps with automated and manual testing, from my QA work at BrokerCentrics, so releases are stable and reliable.",
+    tech: ["Katalon Studio", "Selenium", "Manual Testing"],
+  },
+];
+
+export default function Services() {
   return (
-    <div className='container flex flex-col gap-16 min-h-[calc(100vh-55px)]'     >
-        <motion.div  initial={{opacity:0,x:0,y:-160}} animate={{opacity:1,x:0,y:5}} transition={{duration:0.1,delay:0}} className='text-white font-bold text-3xl z-0 text-center'>Our <span className='text-main'>Services</span></motion.div>
-<motion.div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr,1fr,1fr] gap-9'
-initial={["offscreen"]}
-whileInView={"onscreen"}
-viewport={{once:true}}
-// transition={{staggerChildren:0.4}}
->
-<motion.div variants={textAnimate} className='rounded-2xl h-[calc(100vh-40vh)] hover:transform hover:scale-105 hover:duration-100 hover:ease-linear bg-[#313643] flex items-center border overflow-hidden  '>
-   <div className='flex flex-col gap-1 xsm:gap-2   sm:gap-3 items-center'>
-<FaCode className='text-main !gap-4 text-5xl'/>
-<h1 className='text-white font-bold text-xl sm:text-2xl'>Frontend Technologies</h1>
-<p className='mx-5 xsm:mx-9 sm:mx-14 break-words self-center text-white'>Frontend include Languages like HTML , CSS , JAVASCRIPT , REACT JS , NEXT JS and some CSS libraries 
-Like BOOTSTRAP and TAILWIND CSS are included in Frontend Development</p>
-    <div className='mt-'>
-<a /* onClick={seeMore} */ className="shayd w-[120px] h-10 grid place-items-center text-black  ring-md ring-[#02AAF1] rounded-2xl bg-[#02AAF1] cursor-pointer" >{/* {more ? "See Less" : "See More"} */}Detail</a>
-  </div>
-  </div> 
-</motion.div>
-<motion.div variants={textAnimate} className='rounded-2xl h-[calc(100vh-40vh)] hover:transform hover:scale-105 hover:duration-100 hover:ease-linear bg-[#313643] flex items-center border overflow-hidden  '>
-   <div className='flex flex-col  gap-1 xsm:gap-2   sm:gap-3 items-center'>
-<SiBackendless className='text-main !gap-4 text-5xl'/>
-<h1 className='text-white font-bold text-xl sm:text-2xl'>Backend Technologies</h1>
-<p className='mx-5 xsm:mx-9 sm:mx-14 break-words self-center text-white'>Backend include Languages like NODE JS , JAVASCRIPT , EXPRESS JS and NEXT JS 
-are included to making BACKEND of a WebApp integration of THE criteria of Backend Development </p>
-    <div className='mt-'>
-<a /* onClick={seeMore} */ className="shayd w-[120px] h-10 grid place-items-center text-black  ring-md ring-[#02AAF1] rounded-2xl bg-[#02AAF1] cursor-pointer" >{/* {more ? "See Less" : "See More"} */}Detail</a>
-  </div>
-  </div> 
-</motion.div>
-<motion.div variants={textAnimate} className='rounded-2xl h-[calc(100vh-40vh)] hover:transform hover:scale-105 hover:duration-100 hover:ease-linear bg-[#313643] flex items-center border overflow-hidden  '>
-   <div className='flex flex-col  gap-1 xsm:gap-2   sm:gap-3 items-center'>
-<FaDatabase className='text-main !gap-4 text-5xl'/>
-<h1 className='text-white font-bold text-xl sm:text-2xl'>Database Technologies</h1>
-<p className='mx-5 xsm:mx-9 sm:mx-14 break-words self-center text-white'>We are Providing Database of MongoDb and its deployment on mongoDb atlas and the Second is FIREBASE which is serverless Database all Requests from Frontend by Firebase</p>
-    <div className='mt-'>
-<a /* onClick={seeMore} */ className="shayd w-[120px] h-10 grid place-items-center text-black  ring-md ring-[#02AAF1] rounded-2xl bg-[#02AAF1] cursor-pointer" >{/* {more ? "See Less" : "See More"} */}Detail</a>
-  </div>
-  </div> 
-</motion.div>
-{/* <div></div>
-<div></div> */}
-</motion.div>
+    <div className="container flex flex-col gap-10 min-h-[calc(100vh-55px)] py-12">
+      <motion.div
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="text-white font-bold text-3xl md:text-4xl text-center"
+      >
+        Our <span className="text-main">Services</span>
+      </motion.div>
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"
+      >
+        {services.map((service) => (
+          <motion.article
+            key={service.title}
+            variants={fadeUp}
+            whileHover={{ y: -6 }}
+            className="rounded-2xl bg-[#313643] border border-zinc-700 hover:border-[#02AAF1] transition-colors p-6 sm:p-7 flex flex-col items-center text-center gap-3 min-h-[320px]"
+          >
+            <div className="size-14 grid place-items-center rounded-2xl bg-[#02AAF1]/15">
+              <service.icon className="text-main text-4xl" />
+            </div>
+            <h2 className="text-white font-bold text-xl">{service.title}</h2>
+            <p className="text-gray-200 text-sm leading-relaxed">{service.text}</p>
+            <div className="flex flex-wrap justify-center gap-2 mt-auto pt-2">
+              {service.tech.map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-1 rounded-full bg-black/40 border border-zinc-600 text-xs font-medium text-gray-100"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </motion.article>
+        ))}
+      </motion.div>
     </div>
-  )
+  );
 }
-
-export default Services
