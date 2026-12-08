@@ -17,6 +17,7 @@ import {
   FaArrowRight,
   FaBriefcase,
   FaGraduationCap,
+  FaExternalLinkAlt,
 } from "react-icons/fa";
 import { PiGithubLogoFill } from "react-icons/pi";
 
@@ -86,22 +87,39 @@ const experience = [
 
 const projects = [
   {
+    image: "/pic3.jpeg",
+    tag: "Automotive Website",
+    title: "ArabiaWheel",
+    text: "A live car website for browsing vehicles, built as an automotive site.",
+    href: "https://arabiawheel.com",
+  },
+  {
+    image: "/pic4.jpeg",
+    tag: "Digital Marketing",
+    title: "Digital Marketing Website",
+    text: "A website built for digital marketing services and online promotion.",
+    href: "https://muse.ai/s/digital-marketing-website-xmh74xm9hstg2/m6zGS6lLE1mJEMSKfFpqkZSfsTZjbAjDuSPa6wWsgqI",
+  },
+  {
+    image: "/pic5.jpg",
+    tag: "Gold Project",
+    title: "Gold Hub",
+    text: "A gold-related project.",
+    href: null,
+  },
+  {
     image: "/pic6.jpg",
-    tag: "Web Development",
-    title: "Websites and Web Apps",
-    text: "Business websites, dashboards and web applications built with React and Next.js, designed to be fast and easy to use.",
+    tag: "Ecommerce Website",
+    title: "iFashion",
+    text: "An ecommerce website for fashion shopping online.",
+    href: "https://ifashion.com.pk",
   },
   {
     image: "/pic7.jpg",
-    tag: "Mobile App Development",
-    title: "Mobile Apps",
-    text: "Mobile applications with clean design and smooth performance, built for real users on iOS and Android.",
-  },
-  {
-    image: null,
-    tag: "SEO and Performance",
-    title: "SEO and Speed",
-    text: "Search optimization and performance work that helps sites rank higher and load faster for every visitor.",
+    tag: "Website",
+    title: "Qurevanta",
+    text: "A live website, available at qurevanta.com.",
+    href: "https://qurevanta.com",
   },
 ];
 
@@ -374,11 +392,10 @@ export default function Home() {
               Selected Work
             </motion.p>
             <motion.h2 variants={fadeUp} className="text-white text-3xl md:text-4xl font-bold kanit-medium mt-2">
-              Projects Across Web, Mobile and SEO
+              Real Projects I Have Worked On
             </motion.h2>
             <motion.p variants={fadeUp} className="text-gray-400 mt-3">
-              A look at the kind of work I do, from apps and websites to search
-              and performance.
+              A selection of real projects I have worked on.
             </motion.p>
           </motion.div>
           <motion.div
@@ -386,7 +403,7 @@ export default function Home() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {projects.map((p) => (
               <motion.article
@@ -395,27 +412,36 @@ export default function Home() {
                 whileHover={{ y: -6 }}
                 className="bg-black border border-zinc-800 hover:border-[#02AAF1] rounded-2xl overflow-hidden transition-colors"
               >
-                {p.image ? (
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={p.image}
-                      alt={p.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="h-48 grid place-items-center bg-gradient-to-br from-[#02AAF1]/30 via-black to-black">
-                    <FaTachometerAlt className="text-6xl text-[#02AAF1]" />
-                  </div>
-                )}
+                <div className="relative h-48 overflow-hidden">
+                  <Image
+                    src={p.image}
+                    alt={p.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="p-6">
                   <span className="text-[#02AAF1] text-xs font-semibold tracking-widest uppercase">
                     {p.tag}
                   </span>
                   <h3 className="text-white text-xl font-semibold mt-2 mb-2">{p.title}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">{p.text}</p>
+                  {p.href ? (
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${p.title} in a new tab`}
+                      className="mt-4 inline-flex items-center gap-2 px-4 h-10 text-sm font-semibold text-black rounded-xl bg-[#02AAF1] hover:opacity-90 transition-opacity"
+                    >
+                      Visit Site <FaExternalLinkAlt className="text-xs" />
+                    </a>
+                  ) : (
+                    <span className="mt-4 inline-flex items-center px-4 h-10 text-sm font-semibold text-gray-400 rounded-xl border border-zinc-700">
+                      Link coming soon
+                    </span>
+                  )}
                 </div>
               </motion.article>
             ))}
