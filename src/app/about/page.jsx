@@ -1,58 +1,80 @@
-'use client'
-import React, { useState } from 'react'
-import {motion} from "framer-motion"
-const About = () => {
-    const [more,setMore] = useState(false)
-    const seeMore = ()=>{
-        setMore(!more)
-    }
-    const textAnimate={
-        offscreen:{y:-30,x:0, opacity:0},
-        onscreen:{x:0,y:0,
-        opacity:1,
-        transition: {type:"spring",
-        // bounce:0.4,
-        duration:0.4,
-      delay:0.4}
-     }
-    
-    }
-    const buttonAnimate = {
-        initial:{opacity:0,y:200} ,
-        animate:{opacity:1,y:0},
-          transition:{ duration: 0.4,delay:0.2 ,type:'spring'}
-    }
+'use client';
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.15 } },
+};
+
+export default function About() {
   return (
     <motion.div
-    initial={["initial","offscreen"]}
-whileInView={["animate","onscreen"]}
-viewport={{once:true}}
-transition={{staggerChildren:0.4}}
-className='container grid gap-5 min-h-[calc(100vh-55px)] grid-cols-[300px] sm:grid-cols-[1fr,1fr]'>
-        <div className='flex items-center mt-2 sm:mt-0  justify-center' >
-<img src="/pic2.png" className='w-[150px]  sm:w-[450px] lg:h-auto' alt="" />
+      initial="hidden"
+      animate="show"
+      variants={stagger}
+      className="container grid gap-10 min-h-[calc(100vh-55px)] md:grid-cols-2 items-center py-12"
+    >
+      <motion.div variants={fadeUp} className="flex justify-center">
+        <div className="relative w-[280px] sm:w-[380px] rounded-[2rem] overflow-hidden border border-[#02AAF1]/40 shadow-[0_0_60px_rgba(2,170,241,0.25)]">
+          <Image
+            src="/pic2.png"
+            alt="Rana Adeel, Full Stack Developer"
+            width={900}
+            height={900}
+            sizes="(max-width: 640px) 280px, 380px"
+            className="w-full h-auto object-cover"
+          />
         </div>
-        <div className='flex -mt-[9px] sm:-mt-0  items-baseline sm:items-center '>
-            <div className='flex flex-col gap-0 sm:gap-2'>
-<motion.h1 variants={textAnimate} className='text-white text-lg sm:text-2xl  lg:text-3xl kanit-medium'>About <span className='text-main'>Me</span></motion.h1>
-<h1 className='text-white text-xl sm:text-2xl  lg:text-3xl kanit-medium '>Full Stack <span className='text-white'> Developer! </span> </h1>
-{
-    more ? <p className='text-white  anta-regular'>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsum repellat nam deleniti tempora sint 
-    quos quidem? Ratione eveniet eos debitis porro praesentium aspernatur sequi doloribus, dolore laborum vero natus sapiente Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-    Eius alias quos maiores nihil ex! Dignissimos, enim odio dolores iste suscipit, ad minima tempora quo nulla vel perspiciatis rem
-    pariatur quae?</p>
-    : <p className='text-white text-sm sm:text-base anta-regular'>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsum repellat nam deleniti tempora sint 
-    quos quidem? Ratione dolor sit amet consectetur eveniet eos dolor sit amet consectetur debitis porro praesentium aspernatur..</p>
-}
-    <motion.div  variants={buttonAnimate} className=''>
-<a onClick={seeMore} className="shayd w-[120px] h-10 grid place-items-center text-black  ring-md ring-[#02AAF1] rounded-2xl bg-[#02AAF1] cursor-pointer" >{more ? "See Less" : "See More"}</a>
-  </motion.div>
-            </div>
-
+      </motion.div>
+      <motion.div variants={fadeUp} className="flex flex-col gap-4">
+        <h1 className="text-white text-3xl sm:text-4xl kanit-medium">
+          About <span className="text-[#02AAF1]">Me</span>
+        </h1>
+        <h2 className="text-white text-xl sm:text-2xl kanit-medium">
+          Full Stack Developer
+        </h2>
+        <p className="text-gray-300 leading-relaxed">
+          I am Rana Adeel, a Web and Mobile App Developer. I build modern
+          websites and mobile apps, and I help them rank higher and load
+          faster with on-page SEO, technical SEO and performance optimization.
+        </p>
+        <p className="text-gray-300 leading-relaxed">
+          I worked for 3 years as a Web and Mobile App Developer at LinkSol
+          and for 1 year as a Frontend Developer at CoDev. I also worked as a
+          QA at BrokerCentrics, and I have worked as a tester, so quality is
+          part of everything I build. Across these roles I have delivered many
+          projects.
+        </p>
+        <div className="grid grid-cols-3 gap-4 pt-2 max-w-md">
+          <div>
+            <p className="text-2xl font-bold text-[#02AAF1]">3 yrs</p>
+            <p className="text-xs text-gray-400">at LinkSol</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-[#02AAF1]">1 yr</p>
+            <p className="text-xs text-gray-400">at CoDev</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-[#02AAF1]">QA</p>
+            <p className="text-xs text-gray-400">at BrokerCentrics</p>
+          </div>
         </div>
-
+        <div className="pt-2">
+          <Link
+            href="/contact"
+            className="shayd inline-flex items-center h-11 px-6 text-black font-semibold rounded-2xl bg-[#02AAF1]"
+          >
+            Get In Touch
+          </Link>
+        </div>
+      </motion.div>
     </motion.div>
-  )
+  );
 }
-
-export default About
